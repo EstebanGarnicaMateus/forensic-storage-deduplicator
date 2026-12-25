@@ -1,0 +1,9 @@
+{
+  "sources": [
+    "D:\\Backups\\Photos",
+    "E:\\Archive\\Documents"
+  ],
+  "target_consolidated": "E:\\Consolidated",
+  "enable_dhash_images": true,
+  "dry_run_default": true
+}

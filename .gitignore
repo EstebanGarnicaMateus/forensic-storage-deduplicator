@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.py[cod]
+*.db
+*.db-shm
+*.db-wal
+*.jsonl
+config.json
+reportes/
+estado/
+_REVISAR_DUPLICADOS/
+_LISTO_PARA_BORRAR/
