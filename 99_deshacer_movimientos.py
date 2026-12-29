@@ -24,7 +24,15 @@ def main() -> None:
         default=None,
         help="Filtrar por tipo de accion (ej. QUARANTINE_DUPLICATE, ORGANIZE_MOVE, LOCAL_STAGE_FREE).",
     )
+    parser.add_argument(
+        "--limit",
+        type=int,
+        default=None,
+        help="Limita la reversion a los ultimos N movimientos reversibles.",
+    )
     args = parser.parse_args()
+    if args.limit is not None and args.limit <= 0:
+        parser.error("--limit debe ser mayor que 0.")
 
     if not HISTORIAL_PATH.is_file():
         print("No existe historial de movimientos aun.")
@@ -49,6 +57,8 @@ def main() -> None:
         if r.get("action") in reversible_actions
         and (args.accion is None or r.get("action") == args.accion)
     ]
+    if args.limit is not None:
+        candidates = candidates[: args.limit]
 
     print("=" * 72)
     print(f"  REVERSION DE MOVIMIENTOS ({'SIMULACION DRY-RUN' if dry_run else 'EJECUCION REAL'})")
@@ -72,8 +82,9 @@ def main() -> None:
                 orig.parent.mkdir(parents=True, exist_ok=True)
                 shutil.move(str(curr), str(orig))
                 restored += 1
-            except OSError:
+            except OSError as exc:
                 errors += 1
+                print(f"  [ERROR] No se pudo restaurar {curr} -> {orig}: {exc}")
 
     print(f"  Restaurados {'(simulado)' if dry_run else '(reales)'}: {restored:,}")
     if skipped:
